@@ -1,0 +1,6 @@
+{
+  "name": "Балирай — Новогодний подарок",
+  "description": "Новогодняя акция кафе «Балирай»: 2000 бонусов на бонусный счёт при заказе от 2000 ₽.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-peach: #f3d2a6;
+  --color-peach-dark: #e9b872;
+  --color-amber: #f0b25e;
+  --color-terracotta: #c8631e;
+  --color-terracotta-dark: #a84f14;
+  --color-ink: #2a2018;
+  --color-muted: #7a6b5c;
+  --color-cream: #fff8ee;
+  --color-line: #efe3d3;
+  --color-danger: #d93a2b;
+  --color-pine: #5e9a4f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(-8px);
+  }
+}
+
+@keyframes tick-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.garland-bulb {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.gift-card-float {
+  animation: card-float 5s ease-in-out infinite;
+}
+
+.tick-pop {
+  animation: tick-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(900px 500px at 90% -10%, rgba(240, 178, 94, 0.32), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(243, 210, 166, 0.55), transparent 65%),
+    linear-gradient(#fff8ee, #ffffff 92%);
+}
+
+.gift-card-surface {
+  background:
+    radial-gradient(240px 200px at 100% 100%, rgba(232, 168, 70, 0.9), transparent 65%),
+    radial-gradient(180px 140px at 60% 90%, rgba(255, 255, 255, 0.35), transparent 70%),
+    var(--color-peach);
+}
+
+.gift-card-ribbon {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 99, 30, 0),
+    rgba(200, 99, 30, 0.16),
+    rgba(200, 99, 30, 0)
+  );
+}
+
+.btn-warm {
+  background: linear-gradient(180deg, #f7c98a, var(--color-peach-dark));
+  color: #5a2c08;
+  box-shadow:
+    0 10px 24px rgba(233, 160, 70, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.18s ease;
+}
+
+.btn-warm:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px rgba(233, 160, 70, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-warm:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-warm:disabled {
+  filter: grayscale(0.55) opacity(0.65);
+  cursor: not-allowed;
+}
+
+.form-card-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 29px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-peach-dark), transparent 40%, var(--color-peach));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.logo-fallback-blob {
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  background: radial-gradient(circle at 35% 30%, #f8cf8e, #efa94f 75%);
+  box-shadow: 0 6px 16px rgba(233, 160, 70, 0.35);
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gift-card-float,
+  .garland-bulb,
+  .tick-pop {
+    animation: none;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
